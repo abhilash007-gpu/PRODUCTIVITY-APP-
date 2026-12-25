@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-brand: "Newsreader", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    transition: background-color 450ms var(--ease-calm), color 450ms var(--ease-calm);
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #121212;
+    color: #F3F4F6;
+  }
+
+  html:not(.dark),
+  html:not(.dark) body {
+    background-color: #FAFAFA;
+    color: #111827;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #121212;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 9999px;
+  }
+
+  html:not(.dark) ::-webkit-scrollbar-track {
+    background: #FAFAFA;
+  }
+
+  html:not(.dark) ::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 9999px;
+  }
+}
+
+@keyframes calmBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes calmModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes calmPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes calmCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calmTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calmFloatUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes calmDrawerRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes calmDrawerLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-backdrop-fade {
+  animation: calmBackdropFade 420ms var(--ease-calm) both;
+}
+
+.animate-modal-in {
+  animation: calmModalIn 460ms var(--ease-calm) both;
+}
+
+.animate-popover-in {
+  animation: calmPopoverIn 360ms var(--ease-calm) both;
+  transform-origin: top center;
+}
+
+.animate-card-in {
+  animation: calmCardIn 420ms var(--ease-calm) both;
+}
+
+.animate-tab-fade {
+  animation: calmTabFade 400ms var(--ease-calm) both;
+}
+
+.animate-float-up {
+  animation: calmFloatUp 480ms var(--ease-calm) both;
+}
+
+.animate-drawer-right {
+  animation: calmDrawerRight 450ms var(--ease-calm) both;
+}
+
+.animate-drawer-left {
+  animation: calmDrawerLeft 450ms var(--ease-calm) both;
+}
+
+.smooth-accordion {
+  display: grid;
+  transition: grid-template-rows 420ms var(--ease-calm), opacity 400ms var(--ease-calm);
+}
+
+.smooth-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
